@@ -1,29 +1,31 @@
-# Hey there 👋
+# Hüseyin Melih Çelik
+
+I build simple tools for everyday use, with a focus on automation and AI integration.
 
 <p align="center">
-  [![GitHub Stats](https://github-stats-extended.vercel.app/api?username=hmcelik&hide_title=true&show=reviews%2Cdiscussions_started%2Cdiscussions_answered%2Cprs_merged%2Cprs_merged_percentage%2Cprs_commented%2Cprs_reviewed%2Cissues_commented%2Ccontributions%2Call_time_contribs&show_icons=true&include_all_commits=true&theme=dark_github)](https://github-stats-extended.vercel.app/api?username=hmcelik&hide_title=true&show=reviews%2Cdiscussions_started%2Cdiscussions_answered%2Cprs_merged%2Cprs_merged_percentage%2Cprs_commented%2Cprs_reviewed%2Cissues_commented%2Ccontributions%2Call_time_contribs&show_icons=true&include_all_commits=true&theme=dark_github)
-  <img src="./profile/top-langs.svg" height="165" alt="hmcelik's Top Languages" />
+  <a href="https://github.com/hmcelik?tab=repositories"><img src="https://github-stats-extended.vercel.app/api?username=hmcelik&show=contributions,prs_merged&hide=contribs&show_icons=true&include_all_commits=true&hide_border=true&border_radius=10&theme=tokyonight" width="53%" alt="GitHub Stats" /></a>
+  <img src="https://github-stats-extended.vercel.app/api/top-langs?username=hmcelik&layout=compact&langs_count=6&hide_border=true&border_radius=10&theme=tokyonight" width="45.5%" alt="Top Languages" />
 </p>
 
----
+## Projects
 
-### 🚀 What I Do
-- 🎮 Game development (Unity / Unreal)
-- 🤖 Automation & AI integration
-- 💡 Mixing creativity with tech
+- **[Weftyn](https://weftyn.com)** (current): a visual, no-code builder for chatbots that run on Telegram, Discord, Slack, WhatsApp and other channels.
+- **[Stem Splitter](https://github.com/hmcelik/stem-splitter)**: a free Mac and Windows app that splits songs into vocals, drums, bass and other stems, running locally.
+- **[Graph Painter](https://github.com/hmcelik/graph-painter)**: paints pixel art on your GitHub contribution graph. Here is mine from 2021:
 
----
+<p align="center">
+  <a href="https://github.com/hmcelik?tab=overview&from=2021-01-01&to=2021-12-31"><img src="./profile/contribution-graph.svg" width="98.5%" alt="2021 contribution graph with a pixel art heart" /></a>
+</p>
 
-### 🛠 Tech & Tools
-**Languages:** Python · Java · C# · JavaScript  
-**Focus Areas:** Game Dev · Automation · AI  
+## Skills
 
----
+- **Languages:** Python, Java, C#, JavaScript
+- **Focus areas:** Everyday tools, automation, AI
 
-## 📫 Connect with Me
+## Contact
+
 <p>
-<a href="https://github.com/hmcelik"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white"/></a>
-<a href="https://www.linkedin.com/in/huseyinmelihcelik"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+  <a href="https://www.linkedin.com/in/huseyinmelihcelik"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 </p>
 
 <p align="center">
@@ -32,4 +34,4 @@
 
 ---
 
-*“Code is like humor. When you have to explain it, it’s bad.” – Cory House*
+*Why spend ten minutes on a task when you can spend six hours automating it?*
