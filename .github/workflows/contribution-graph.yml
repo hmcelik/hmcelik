@@ -1,0 +1,81 @@
+name: Contribution graph
+
+# Change the graph here. It redraws as soon as this file is committed.
+env:
+  YEAR: "2021"
+  TITLE: "2021 Contribution Graph"
+  BACKGROUND: "#1a1b27"
+  TITLE_COLOR: "#70a5fd"
+  # Five square colors, from no contributions to most contributions
+  COLORS: "#2a2c3d #0e4429 #006d32 #26a641 #39d353"
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/contribution-graph.yml"]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draw graph
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOGIN: ${{ github.repository_owner }}
+        run: |
+          gh api graphql -f login="$LOGIN" \
+            -f from="$YEAR-01-01T00:00:00Z" -f to="$YEAR-12-31T23:59:59Z" \
+            -f query='query($login: String!, $from: DateTime!, $to: DateTime!) {
+              user(login: $login) {
+                contributionsCollection(from: $from, to: $to) {
+                  contributionCalendar {
+                    weeks { contributionDays { weekday contributionLevel } }
+                  }
+                }
+              }
+            }' > calendar.json
+          mkdir -p profile
+          python3 - <<'PY'
+          import json, os
+          from html import escape
+
+          levels = ["NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE"]
+          colors = os.environ["COLORS"].split()
+          title = escape(os.environ["TITLE"], quote=True)
+          with open("calendar.json") as f:
+              data = json.load(f)
+          weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+
+          width = 46 + 15 * len(weeks)
+          svg = [
+              f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="175" viewBox="0 0 {width} 175" role="img" aria-label="{title}">',
+              f'<rect width="{width}" height="175" rx="10" fill="{os.environ["BACKGROUND"]}"/>',
+              f'<text x="25" y="33" font-family="Segoe UI, Ubuntu, sans-serif" font-size="18" font-weight="600" fill="{os.environ["TITLE_COLOR"]}">{title}</text>',
+          ]
+          for x, week in enumerate(weeks):
+              for day in week["contributionDays"]:
+                  color = colors[levels.index(day["contributionLevel"])]
+                  svg.append(f'<rect x="{25 + 15 * x}" y="{50 + 15 * day["weekday"]}" width="11" height="11" rx="2" fill="{color}"/>')
+          svg.append("</svg>")
+          with open("profile/contribution-graph.svg", "w") as f:
+              f.write("\n".join(svg) + "\n")
+          PY
+          rm calendar.json
+
+      - name: Save graph
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/contribution-graph.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Update contribution graph"
+          git pull --rebase
+          git push
